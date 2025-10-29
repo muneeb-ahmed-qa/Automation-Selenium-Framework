@@ -1,0 +1,16 @@
+# This is a placeholder for the Excel file
+# The actual SignUpFlowTestData.xlsx should contain:
+# - Test case data for sign-up flow
+# - User information (names, emails, passwords)
+# - Organization details
+# - Billing information
+# - Test card numbers for payment testing
+
+# Sample structure:
+# Sheet: TestCasesList
+# Columns: TestCaseName, RunFlag, Description
+# Rows: Various test cases
+
+# Sheet: SignUpFlowData
+# Columns: Signup_Email, FirstName, LastName, OrgName, OrgSize, BillingFirstName, BillingLastName, Address, City, State, Country, Zip, TestCardNumber, Expiry, CVV, Subject, Email_Text
+# Rows: Test data for different test scenarios

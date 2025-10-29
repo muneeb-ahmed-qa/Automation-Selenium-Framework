@@ -1,6 +1,5 @@
 package testproject.utility;
 
-import java.security.Key;
 import java.security.spec.KeySpec;
 
 
@@ -38,13 +37,11 @@ public class EncryptionUtil {
 
     public String decrypt(String encryptedString) {
         String decryptedText=null;
-//        System.out.println("*** Encrypted String:" + encryptedString);
         try {
             cipher.init(Cipher.DECRYPT_MODE, key);
             byte[] encryptedText = Base64.decodeBase64(encryptedString);
             byte[] plainText = cipher.doFinal(encryptedText);
             decryptedText= new String(plainText);
-//            System.out.println("*** decryptedText String:" + decryptedText);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -69,7 +66,7 @@ public class EncryptionUtil {
 
 	        String target="plaintext";
 	        String encrypted=td.encrypt(target);
-	        String decrypted=td.decrypt(encrypted);
+	        td.decrypt(encrypted);
  
 	        System.out.println("Encrypted String:" + encrypted);
 

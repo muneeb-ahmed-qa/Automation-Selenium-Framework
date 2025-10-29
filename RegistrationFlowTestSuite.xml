@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="SBXEUTestSuite" parallel="false">
+<suite name="RegistrationFlowTestSuite" parallel="false">
 
     <parameter name="appPassword" value="${AppPasswd}" />
     <parameter name="emailPassword" value="${AppEmailPasswd}" />
-    <parameter name="suiteName" value="SBXEUTestSuite" />
+    <parameter name="suiteName" value="RegistrationFlowTestSuite" />
     <parameter name="encryptionKey" value="${EncryptionKey}" />
     <parameter name="testOrgName" value="Test Org Name" />
 
-    <test name="VerifySignUpFlow">
+    <test name="VerifyRegistrationFlow">
         <classes>
-            <class name="testproject.tests.TestSignUpFlow">
+            <class name="testproject.tests.TestRegistrationFlow">
                 <methods>
-                    <include name="VerifySignUpFlowTillP6"/>
+                    <include name="verifyRegistrationFlowTillP6"/>
                 </methods>
             </class>
         </classes>

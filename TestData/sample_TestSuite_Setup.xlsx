@@ -1,0 +1,16 @@
+# This is a placeholder for the Excel file
+# The actual TestSuite_Setup.xlsx should contain:
+# - Environment details (URLs, API endpoints, etc.)
+# - Browser configurations
+# - Test suite execution flags
+# - Email configurations
+# - Database connections
+
+# Sample structure:
+# Sheet: Env-Details
+# Columns: Environment, Employer_URL, Employer_UserName, API_Endpoint, Auth_Host, API_UserName, Gmail_UserName, Company_Uuid, Slack_Channel
+# Rows: dev, staging, production environments
+
+# Sheet: TestSuitesList  
+# Columns: TestSuiteName, Environment, Browser, RunFlag
+# Rows: Various test suites with their configurations

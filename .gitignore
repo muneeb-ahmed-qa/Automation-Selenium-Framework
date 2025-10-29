@@ -1,11 +1,144 @@
+# Compiled class files
 *.class
+
+# Log files
 *.log
-*.iml
-.classpath
-.project
-.settings/
-.idea/
+logs/
+*.log.*
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# Maven
 target/
-out/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test Reports
+reports/
+test-output/
+ExtentReports/
+screenshots/
+
+# Test Data (sensitive)
+TestData/*.xlsx
+!TestData/sample_*.xlsx
+TestData/~$*.xlsx
+
+# Specific test data files (for reference)
+# TestData/SignUpFlowTestData.xlsx
+# TestData/TestSuite_Setup.xlsx
+
+# Configuration files with sensitive data
+config/*.properties
+!config/sample_*.properties
+
+# Environment specific files
 .env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+
+# Node modules (if any)
+node_modules/
+
+# Selenium
+selenium-server-standalone-*.jar
+chromedriver*
+geckodriver*
+edgedriver*
+
+# TestNG
+testng-results.xml
+test-output/
+
+# ExtentReports
+ExtentReports/
+extent-reports/
+
+# Screenshots
+screenshots/
+Screenshots/
+
+# Logs
+logs/
+*.log
+
+# IDE specific
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Local configuration
+local.properties

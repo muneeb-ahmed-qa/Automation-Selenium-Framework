@@ -2,7 +2,6 @@ package testproject.utility;
 
 import java.io.File;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -36,7 +35,6 @@ import javax.mail.search.ReceivedDateTerm;
 import javax.mail.search.RecipientStringTerm;
 import javax.mail.search.SearchTerm;
 
-import org.apache.poi.ss.formula.functions.Today;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
@@ -45,7 +43,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.testng.annotations.Test;
 import testproject.tests.BaseDriverTest;
 
-public class GmailAccountHandler extends BaseDriverTest {
+public class EmailAccountHandler extends BaseDriverTest {
 
 	static Session session;
 
@@ -58,24 +56,21 @@ public class GmailAccountHandler extends BaseDriverTest {
 	 * @throws Exception
 	 * @Param Ref
 	 **********************************************************************/
-	public static void searchUnreadEmailAndClick(String firstName, String email, String gmailSubject, String searchBodyText) throws Exception {
-		Log.info("GmailAccountHandler:searchUnreadEmailAndClick()-Start");
+	public static void searchUnreadEmailAndClick(String firstName, String email, String emailSubject, String searchBodyText) throws Exception {
+		Log.info("EmailAccountHandler:searchUnreadEmailAndClick()-Start");
 
 		Folder folder = null;
 		Message[] searchResults = null;
 		boolean blnGmailFound = false;
-		String emailSubject = null;
+		String emailSubjectText = null;
 		Date receivedDate = null;
 		String rDate = null;
 		int iWait = 0;
-		Multipart mp = null;
-		StringBuilder multipartText = new StringBuilder(); // Use StringBuilder to avoid null issues
 		boolean cond1 = false;
 		boolean cond2 = false;
 
 		if (store.isConnected()) {
 			Calendar cal = Calendar.getInstance();
-			SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
 
 			cal.add(Calendar.HOUR_OF_DAY, -1);
 
@@ -97,34 +92,36 @@ public class GmailAccountHandler extends BaseDriverTest {
 
 			for (iWait = 0; iWait < intWebdriverTotalWaitInSeconds && !blnGmailFound; iWait++) {
 				try {
-					folder.open(Folder.READ_WRITE);
-					Log.info("Total Messages in Inbox: " + folder.getMessageCount());
-					searchResults = folder.search(searchUnreadAndSenderAndDateAndRecipient);
+					if (folder != null) {
+						folder.open(Folder.READ_WRITE);
+						Log.info("Total Messages in Inbox: " + folder.getMessageCount());
+						searchResults = folder.search(searchUnreadAndSenderAndDateAndRecipient);
 
-					Log.info("Total Unread emails found for the specified search criteria are: " + searchResults.length);
+						Log.info("Total Unread emails found for the specified search criteria are: " + searchResults.length);
 
-					if (searchResults.length > 0) {
-						for (int iEmail = searchResults.length - 1; iEmail >= 0; iEmail--) {
-							emailSubject = searchResults[iEmail].getSubject();
-							Log.info("Email subject is: " + emailSubject);
-							receivedDate = searchResults[iEmail].getReceivedDate();
-							rDate = receivedDate.toString();
-							Log.info("Email received date: " + rDate);
+						if (searchResults.length > 0) {
+							for (int iEmail = searchResults.length - 1; iEmail >= 0; iEmail--) {
+								emailSubjectText = searchResults[iEmail].getSubject();
+								Log.info("Email subject is: " + emailSubjectText);
+								receivedDate = searchResults[iEmail].getReceivedDate();
+								rDate = receivedDate.toString();
+								Log.info("Email received date: " + rDate);
 
-							cond1 = emailSubject.contains(gmailSubject);
-							cond2 = emailSubject.contains(candGmailSubject);
+								cond1 = emailSubjectText.contains(emailSubject);
+								cond2 = emailSubjectText.contains(emailSubject);
 
-							if (cond2) {
-								Log.info("Processing email content for cond2 == true");
-								processEmail(searchResults[iEmail]);
-								blnGmailFound = true;
+								if (cond2) {
+									Log.info("Processing email content for cond2 == true");
+									processEmail(searchResults[iEmail]);
+									blnGmailFound = true;
 
-								break;
-							} else if (cond1 && !emailSubject.startsWith("Reminder")) {
-								Log.info("Processing email for gmailSubject and non-reminder email");
-								processEmail(searchResults[iEmail]);
-								blnGmailFound = true;
-								break;
+									break;
+								} else if (cond1 && !emailSubjectText.startsWith("Reminder")) {
+									Log.info("Processing email for emailSubject and non-reminder email");
+									processEmail(searchResults[iEmail]);
+									blnGmailFound = true;
+									break;
+								}
 							}
 						}
 					}
@@ -147,7 +144,7 @@ public class GmailAccountHandler extends BaseDriverTest {
 				softAssert.assertAll();
 			}
 		}
-		Log.info("GmailAccountHandler:searchUnreadEmailAndClick()-End");
+		Log.info("EmailAccountHandler:searchUnreadEmailAndClick()-End");
 	}
 
 	private static void processEmail(Message email) throws Exception {
@@ -277,11 +274,11 @@ public class GmailAccountHandler extends BaseDriverTest {
         Session session = Session.getInstance(props,
                 new javax.mail.Authenticator() {
                     protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(gmailUserName, gmailUserPassword);
+                        return new PasswordAuthentication(emailUserName, emailUserPassword);
                     }
                 });
 		Message message = new MimeMessage(session);
-		message.setFrom(new InternetAddress(gmailUserName));
+		message.setFrom(new InternetAddress(emailUserName));
 		message.setRecipients(Message.RecipientType.TO,
 		    InternetAddress.parse("test.automation@testproject.com"));
 		message.setSubject(slack_Report_Subject);
@@ -316,11 +313,11 @@ public class GmailAccountHandler extends BaseDriverTest {
 	/***********************************************************************
 	 * Method to login to gmail account
 	 *
-	 * @param gmailUserName
-	 * @param gmailUserPassword
+	 * @param emailUserName
+	 * @param emailUserPassword
 	 **********************************************************************/
-	public static void loginGmailAccount(String gmailUserName, String gmailUserPassword) {
-		Log.info("GmailAccountHandler:loginGmailAccount()-Start");
+	public static void loginEmailAccount(String emailUserName, String emailUserPassword) {
+		Log.info("EmailAccountHandler:loginEmailAccount()-Start");
 		Folder folderUnread = null;
 		Message[] unreadsearchResults = null;
 
@@ -336,11 +333,11 @@ public class GmailAccountHandler extends BaseDriverTest {
 			store = session.getStore("imaps");
 			try {
 
-				store.connect("imap.gmail.com", gmailUserName, gmailUserPassword);
+				store.connect("imap.gmail.com", emailUserName, emailUserPassword);
 				Log.info(" Gmail account connected...");
 
 			} catch (MessagingException messagingException) {
-				store.connect("imap.gmail.com", gmailUserName, gmailUserPassword);
+				store.connect("imap.gmail.com", emailUserName, emailUserPassword);
 				Log.info(" Gmail account connected...2nd attempt");
 
 			}
@@ -364,7 +361,7 @@ public class GmailAccountHandler extends BaseDriverTest {
 			}
 		}
 
-		Log.info("GmailAccountHandler:loginGmailAccount()-End");
+		Log.info("EmailAccountHandler:loginEmailAccount()-End");
 	}
 
 	public static String getMultipartText(Part p) throws MessagingException, IOException {
@@ -406,25 +403,22 @@ public class GmailAccountHandler extends BaseDriverTest {
 }
 	/***********************************************************************
 	 * This method is to verify reference email generated after a reference check
-	 * @param candidateFirstName
-	 * @param candidateEmail1
-	 * @param candGmailSubject
+	 * @param personFirstName
+	 * @param personEmail
+	 * @param emailSubject
 	 * @throws Exception
 	 **********************************************************************/
 	@Test
-	public static void verifyReferenceEmail(String candidateFirstName, String candidateEmail1, String candGmailSubject, String searchBodyText) throws Exception {
+	public static void verifyReferenceEmail(String personFirstName, String personEmail, String emailSubject, String searchBodyText) throws Exception {
 		Log.info("GmailAccountHandler:verifyReferenceEmail()-Start");
 
 		Folder folder = null;
 
 		Message[] searchResults = null;
-		boolean blnGmailFound = false;
-		String emailSubject = null;
+		String emailSubjectTextRef = null;
 		Date receivedDate = null;
 		String rDate = null;
 		int iWait = 0;
-		Multipart mp = null;
-		String multipartText = null;
 		boolean cond1 = false;
 
 		if (store.isConnected()) {
@@ -438,9 +432,9 @@ public class GmailAccountHandler extends BaseDriverTest {
 			SearchTerm unreadMessage = new FlagTerm(new Flags(Flags.Flag.SEEN), false);
 			SearchTerm searchSender = new FromStringTerm("Test Project");
 
-			SearchTerm searchReciever = new RecipientStringTerm(Message.RecipientType.TO,candidateEmail1);
-			SearchTerm searchGmailbody1 = new BodyTerm(searchBodyText + " " + candidateFirstName);
-			SearchTerm searchGmailbody2 = new BodyTerm("Dear," + " " + candidateFirstName);
+			SearchTerm searchReciever = new RecipientStringTerm(Message.RecipientType.TO,personEmail);
+			SearchTerm searchGmailbody1 = new BodyTerm(searchBodyText + " " + personFirstName);
+			SearchTerm searchGmailbody2 = new BodyTerm("Dear," + " " + personFirstName);
 			SearchTerm searchGmailbodyORCriteria = new OrTerm(searchGmailbody1, searchGmailbody2);
 
 			SearchTerm searchUnreadAndSender = new AndTerm(searchSender, unreadMessage);
@@ -451,33 +445,35 @@ public class GmailAccountHandler extends BaseDriverTest {
 
 			for (iWait = 0; iWait < intWebdriverTotalWaitInSeconds &&!cond1; iWait++) {
 				try {
-					folder.open(Folder.READ_WRITE);
-					searchResults = folder.search(searchUnreadAndSenderAndDateAndRecipient);
+					if (folder != null) {
+						folder.open(Folder.READ_WRITE);
+						searchResults = folder.search(searchUnreadAndSenderAndDateAndRecipient);
 
-					Log.info("Total Unread emails found for the specified search criteria are: " + searchResults.length);
+						Log.info("Total Unread emails found for the specified search criteria are: " + searchResults.length);
 
-					if (searchResults.length > 0) {
-						for (int iEmail = searchResults.length - 1; iEmail >= 0; iEmail--) {
-							emailSubject = searchResults[iEmail].getSubject();
-							System.out.println("Email subject is " + emailSubject);
-							receivedDate = searchResults[iEmail].getReceivedDate();
-							rDate = receivedDate.toString();
-							System.out.println(receivedDate);
-							System.out.println("Email received date" + rDate);
-							 cond1 = emailSubject.contains(candGmailSubject);
+						if (searchResults.length > 0) {
+							for (int iEmail = searchResults.length - 1; iEmail >= 0; iEmail--) {
+								emailSubjectTextRef = searchResults[iEmail].getSubject();
+								System.out.println("Email subject is " + emailSubjectTextRef);
+								receivedDate = searchResults[iEmail].getReceivedDate();
+								rDate = receivedDate.toString();
+								System.out.println(receivedDate);
+								System.out.println("Email received date" + rDate);
+								cond1 = emailSubjectTextRef.contains(emailSubject);
 
-							System.out.println("Email Subject: " + cond1);
+								System.out.println("Email Subject: " + cond1);
 
-
-							if (emailSubject.contains(candGmailSubject)) {
-								System.out.println("Received the Reference request email");
-								Log.info("GmailAccountHandler:verifyReferenceEmail() email content-type is: " + searchResults[iEmail].getContentType());
+								if (emailSubjectTextRef.contains(emailSubject)) {
+									System.out.println("Received the Reference request email");
+									Log.info("GmailAccountHandler:verifyReferenceEmail() email content-type is: " + searchResults[iEmail].getContentType());
+								}
 							}
-						}}
+						}
+					}
 				} catch (MessagingException messagingException) {
 					Log.fatal("GmailAccountHandler:verifyReferenceEmail() function failed as unread email with the specified subject "
-							+ candGmailSubject + " and name- " + candidateFirstName
-							+ " and Email -"+ candidateEmail1+ " was NOT found or clicked successfully");
+							+ emailSubject + " and name- " + personFirstName
+							+ " and Email -"+ personEmail+ " was NOT found or clicked successfully");
 
 				} finally {
 					if (folder != null) {
@@ -494,11 +490,11 @@ public class GmailAccountHandler extends BaseDriverTest {
 			}
 			if (iWait >= intWebdriverTotalWaitInSeconds) {
 				Log.fatal(" GmailAccountHandler:verifyReferenceEmail() function failed as unread email with the specified subject "
-						+ candGmailSubject + " and name- " + candidateFirstName
-						+ " and Email -"+ candidateEmail1+ " was NOT found");
+						+ emailSubject + " and name- " + personFirstName
+						+ " and Email -"+ personEmail+ " was NOT found");
 				softAssert.fail("GmailAccountHandler:verifyReferenceEmail() function failed as unread email with the specified subject "
-						+ candGmailSubject + " and name- " + candidateFirstName
-						+ " and Email -"+ candidateEmail1+ " was NOT found");
+						+ emailSubject + " and name- " + personFirstName
+						+ " and Email -"+ personEmail+ " was NOT found");
 				softAssert.assertAll();
 
 
@@ -532,11 +528,11 @@ public class GmailAccountHandler extends BaseDriverTest {
 			store = session.getStore("imaps");
 			try {
 
-				store.connect("imap.gmail.com", gmailUserName, gmailUserPassword);
+				store.connect("imap.gmail.com", emailUserName, emailUserPassword);
 				Log.info(" Gmail account connected...");
 
 			} catch (MessagingException messagingException) {
-				store.connect("imap.gmail.com", gmailUserName, gmailUserPassword);
+				store.connect("imap.gmail.com", emailUserName, emailUserPassword);
 				Log.info(" Gmail account connected...2nd attempt");
 
 			}

@@ -5,9 +5,7 @@ import java.io.FileInputStream;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Properties;
-import java.util.concurrent.TimeUnit;
 
-//import org.apache.log4j.xml.DOMConfigurator;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -26,12 +24,26 @@ import testproject.utility.CommonUtil;
 import testproject.utility.Constants;
 import testproject.utility.EncryptionUtil;
 import testproject.utility.ExcelUtil;
-import testproject.utility.GmailAccountHandler;
+import testproject.utility.EmailAccountHandler;
 
+/**
+ * BaseDriverTest class providing the foundation for all test classes in the
+ * automation framework. This class handles test suite setup, browser initialization,
+ * test data management, and common test utilities.
+ * 
+ * Features:
+ * - Browser initialization and management
+ * - Test data retrieval from Excel files
+ * - Environment configuration setup
+ * - Test execution control based on run flags
+ * - Common test utilities and helpers
+ * 
+ * @author Muneeb Ahmed - https://www.linkedin.com/in/muneeb-ahmed-0123
+ * @version 1.0
+ * @since 2024
+ */
 public class BaseDriverTest extends Constants {
 
-	/** The driver. */
-//	public static WebDriver driver = null;
 	protected WebDriverWait wait = null;
 
 	public WebDriver getDriver() {
@@ -43,15 +55,14 @@ public class BaseDriverTest extends Constants {
 	 * browsers instances and skip test suite/test case based on run flag('Y'-> Run,
 	 * Skip otherwise)
 	 *
-	 * @param omniPassword
+	 * @param testPassword
 	 * @param emailPassword
 	 * @param testSuiteName
 	 * @throws Exception
 	 **********************************************************************/
 	@Parameters({ "appPassword", "emailPassword", "suiteName", "encryptionKey","testOrgName"})
 	@BeforeSuite
-	public void suiteSetup(String omniPassword, String emailPassword, String testSuiteName, String encryptionKey, String testOrgName) throws Exception {
-//		Log.startTestCase(this.getClass().getSimpleName());
+	public void suiteSetup(String testPassword, String emailPassword, String testSuiteName, String encryptionKey, String testOrgName) throws Exception {
 		System.out.println("BaseDriverTest:suiteSetup() initiated");
 
 		initializeConfigs();
@@ -92,11 +103,9 @@ public class BaseDriverTest extends Constants {
 				+ CommonUtil.GetCurrentTimeStamp().replace(":", "-").replace(".", "_");
 
 		System.setProperty("logfilename", logfileName);
-		//DOMConfigurator.configure(System.getProperty("user.dir") + "/log4j.xml");
 
-//		System.out.println("=======" + omniPassword + "------" + emailPassword);
 
-		if (omniPassword == null || omniPassword.isEmpty()) {
+		if (testPassword == null || testPassword.isEmpty()) {
 			softAssert.fail("BaseDriverTest:suiteSetup() AppPassword is empty");
 
 		}
@@ -109,11 +118,10 @@ public class BaseDriverTest extends Constants {
 
 		}
 
-		employerPassword = new EncryptionUtil(encryptionKey).decrypt(omniPassword.trim());
-		apiPassword = employerPassword;
-		gmailUserPassword = new EncryptionUtil(encryptionKey).decrypt(emailPassword.trim());
-		test_Org_Name = testOrgName;
-//		testDataProvider = testSuiteData.fetchTestData();
+		userPassword = new EncryptionUtil(encryptionKey).decrypt(testPassword != null ? testPassword.trim() : "");
+		apiPassword = userPassword;
+		emailUserPassword = new EncryptionUtil(encryptionKey).decrypt(emailPassword != null ? emailPassword.trim() : "");
+		Constants.testOrgName = testOrgName;
 
 		// Initialise and load web browsers
 		loadBrowsers();
@@ -154,7 +162,6 @@ public class BaseDriverTest extends Constants {
 			driver = new ChromeDriver(options);
 		}
 		driver.manage().window().maximize();
-//		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
 
 	}
 
@@ -217,16 +224,15 @@ public class BaseDriverTest extends Constants {
 	@AfterSuite
 	public void afterSuite() {
 		try {
-			GmailAccountHandler.moveMessagesToAnotherFolder();
-			GmailAccountHandler.emailTestReports();
+			EmailAccountHandler.moveMessagesToAnotherFolder();
+			EmailAccountHandler.emailTestReports();
 
 		} catch (Exception e) {
 
-//			Log.error("Error in sending email.");
 			e.printStackTrace();
 		}
 
-		isEmployerSessionExists =false;
+		isUserSessionExists =false;
 		driver.quit();
 	}
 

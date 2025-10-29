@@ -8,7 +8,7 @@ public class DevToolsListener {
     private static DevTools devTools = null;
 
     public DevToolsListener(DevTools devTools) {
-        this.devTools = devTools;
+        DevToolsListener.devTools = devTools;
     }
 
     public static void captureNetworkResponses() {

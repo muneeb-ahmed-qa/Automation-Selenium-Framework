@@ -18,13 +18,10 @@ import testproject.tests.BaseDriverTest;
 
 public class ExtentReportListener extends BaseDriverTest implements ITestListener {
 
-	private static long endTime;
-
 	private static void setStartTime(long startTime) {
 	}
 
 	private static void setEndTime(long endTime) {
-		ExtentReportListener.endTime = endTime;
 	}
 
 	@Override
@@ -54,7 +51,7 @@ public class ExtentReportListener extends BaseDriverTest implements ITestListene
 	@Override
 	public synchronized void onTestSuccess(ITestResult result) {
 		ExtentTestManager.getTest().assignCategory(getSimpleClassName(result));
-		ExtentTestManager.getTest().log(Status.PASS, "Test passed. Organisation Name: "+Constants.test_Org_Name);
+		ExtentTestManager.getTest().log(Status.PASS, "Test passed. Organisation Name: "+Constants.testOrgName);
 		addExtentLabelToTest(result);
 		ExtentTestManager.endTest();
 	}
@@ -65,7 +62,7 @@ public class ExtentReportListener extends BaseDriverTest implements ITestListene
 	@Override
 	public synchronized void onTestFailure(ITestResult result) {
 		ExtentTestManager.getTest().assignCategory(getSimpleClassName(result));
-		ExtentTestManager.getTest().log(Status.FAIL, result.getName() + " Test failed. Organisation Name: "+Constants.test_Org_Name + "\n"+result.getThrowable());
+		ExtentTestManager.getTest().log(Status.FAIL, result.getName() + " Test failed. Organisation Name: "+Constants.testOrgName + "\n"+result.getThrowable());
 
 		captureScreenshot(result);
 		addExtentLabelToTest(result);
@@ -92,7 +89,6 @@ public class ExtentReportListener extends BaseDriverTest implements ITestListene
 
 			FileUtils.copyFile(source, targetFile);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}

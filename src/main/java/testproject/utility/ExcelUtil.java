@@ -1,7 +1,6 @@
 package testproject.utility;
 
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -18,7 +17,6 @@ import testproject.tests.BaseDriverTest;
 public class ExcelUtil extends BaseDriverTest {
 
 	public FileInputStream inputstream;
-	public FileOutputStream outputstream;
 	public XSSFWorkbook workbook;
 	public static XSSFSheet sheet;
 
@@ -106,19 +104,19 @@ public class ExcelUtil extends BaseDriverTest {
 			jRow = fetchColumnNumber("Environment", "Env-Details");
 			for (int iRow = 0; iRow < rowCount; iRow++) {
 				if (sheet.getRow(iRow + 1).getCell(jRow).getStringCellValue().equals(envName)) {
-					jRow = fetchColumnNumber("Employer_URL", "Env-Details");
-					testprojectURL = sheet.getRow(iRow + 1).getCell(jRow).getStringCellValue();
-					if (testprojectURL.isEmpty()) {
-  						softAssert.fail("Employer_URL in Env_Details page is empty");
+					jRow = fetchColumnNumber("Application_URL", "Env-Details");
+					applicationURL = sheet.getRow(iRow + 1).getCell(jRow).getStringCellValue();
+					if (applicationURL.isEmpty()) {
+						softAssert.fail("Application_URL in Env_Details page is empty");
 						Log.error("Environment in Env_Details page is empty.Hence Test Suite Failed");
 						throw new Exception("Environment in Env_Details page is empty");
 					}
-					jRow = fetchColumnNumber("Employer_UserName", "Env-Details");
-					employerUserName = sheet.getRow(iRow + 1).getCell(jRow).getStringCellValue();
-					if (employerUserName.isEmpty()) {
-  						softAssert.fail("Employer_UserName in Env_Details page is empty");
-						Log.error("Employer_UserName in Env_Details page is empty.Hence Test Suite Failed");
-						throw new Exception("Employer_UserName in Env_Details page is empty");
+					jRow = fetchColumnNumber("User_UserName", "Env-Details");
+					userUserName = sheet.getRow(iRow + 1).getCell(jRow).getStringCellValue();
+					if (userUserName.isEmpty()) {
+						softAssert.fail("User_UserName in Env_Details page is empty");
+						Log.error("User_UserName in Env_Details page is empty.Hence Test Suite Failed");
+						throw new Exception("User_UserName in Env_Details page is empty");
 					}
 
 
@@ -145,12 +143,12 @@ public class ExcelUtil extends BaseDriverTest {
 						Log.error("API_UserName in Env_Details page is empty.Hence Test Suite Failed");
 						throw new Exception("API_UserName in Env_Details is empty");
 					}
-					jRow = fetchColumnNumber("Gmail_UserName", "Env-Details");
-					gmailUserName = sheet.getRow(iRow + 1).getCell(jRow).getStringCellValue();
-					if (gmailUserName.isEmpty()) {
-						softAssert.fail("Gmail_UserName in Env-Details page is empty");
-						Log.error("Gmail_UserName in Env_Details page is empty. Hence Test Suite Failed");
-						throw new Exception("Gmail_UserName in Env_Details is empty");
+					jRow = fetchColumnNumber("Email_UserName", "Env-Details");
+					emailUserName = sheet.getRow(iRow + 1).getCell(jRow).getStringCellValue();
+					if (emailUserName.isEmpty()) {
+						softAssert.fail("Email_UserName in Env-Details page is empty");
+						Log.error("Email_UserName in Env_Details page is empty. Hence Test Suite Failed");
+						throw new Exception("Email_UserName in Env_Details is empty");
 					}
 
 					jRow = fetchColumnNumber("Company_Uuid", "Env-Details");

@@ -2,7 +2,9 @@ package testproject.pages;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.util.Date;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -11,25 +13,34 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import java.awt.*;
-import java.awt.event.KeyEvent;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
-
-import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.StaleElementReferenceException;
+import java.util.function.Function;
 
 import testproject.utility.Constants;
 import testproject.utility.Log;
 
+/**
+ * BasePage class providing common Selenium WebDriver operations and utilities
+ * for all page object classes in the test automation framework.
+ * 
+ * This class implements the Page Object Model pattern and provides reusable
+ * methods for common web element interactions like clicking, typing, selecting,
+ * and waiting for elements.
+ * 
+ * @author Muneeb Ahmed - https://www.linkedin.com/in/muneeb-ahmed-0123
+ * @version 1.0
+ * @since 2024
+ */
 public class BasePage extends Constants {
 
 	public WebDriver driver;
 	public WebDriverWait wait;
 
-	
 	public BasePage(WebDriver driver) {
 		this.driver = driver;
 		wait = new WebDriverWait(driver, Duration.ofSeconds(50));
@@ -146,7 +157,6 @@ public class BasePage extends Constants {
 
 		waitElementClickability(elementKey,isObjectRepos).click();
 
-		// waitClickability(by);
 	}
 
 	
@@ -214,6 +224,202 @@ public class BasePage extends Constants {
 	}
 
 	/**********************************************************************
+	 * Dynamic wait for element with custom timeout and polling interval
+	 * 
+	 * @param elementKey
+	 * @param timeoutSeconds
+	 * @param pollingIntervalMillis
+	 * @return
+	 *********************************************************************/
+	public WebElement waitForElementDynamic(String elementKey, int timeoutSeconds, int pollingIntervalMillis) {
+		By by = findElementByXpath(elementKey, true);
+		FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
+				.withTimeout(Duration.ofSeconds(timeoutSeconds))
+				.pollingEvery(Duration.ofMillis(pollingIntervalMillis))
+				.ignoring(NoSuchElementException.class)
+				.ignoring(StaleElementReferenceException.class);
+
+		try {
+			Log.info("Waiting for element: " + elementKey + " with timeout: " + timeoutSeconds + "s");
+			return fluentWait.until(ExpectedConditions.visibilityOfElementLocated(by));
+		} catch (TimeoutException e) {
+			Log.error("Element not found within timeout: " + elementKey);
+			return null;
+		}
+	}
+
+	/**********************************************************************
+	 * Wait for element to be clickable with dynamic timeout
+	 * 
+	 * @param elementKey
+	 * @param timeoutSeconds
+	 * @return
+	 *********************************************************************/
+	public WebElement waitForElementClickableDynamic(String elementKey, int timeoutSeconds) {
+		By by = findElementByXpath(elementKey, true);
+		FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
+				.withTimeout(Duration.ofSeconds(timeoutSeconds))
+				.pollingEvery(Duration.ofMillis(500))
+				.ignoring(NoSuchElementException.class)
+				.ignoring(StaleElementReferenceException.class);
+
+		try {
+			Log.info("Waiting for element to be clickable: " + elementKey + " with timeout: " + timeoutSeconds + "s");
+			return fluentWait.until(ExpectedConditions.elementToBeClickable(by));
+		} catch (TimeoutException e) {
+			Log.error("Element not clickable within timeout: " + elementKey);
+			return null;
+		}
+	}
+
+	/**********************************************************************
+	 * Wait for element to disappear with dynamic timeout
+	 * 
+	 * @param elementKey
+	 * @param timeoutSeconds
+	 * @return
+	 *********************************************************************/
+	public boolean waitForElementToDisappear(String elementKey, int timeoutSeconds) {
+		By by = findElementByXpath(elementKey, true);
+		FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
+				.withTimeout(Duration.ofSeconds(timeoutSeconds))
+				.pollingEvery(Duration.ofMillis(500))
+				.ignoring(NoSuchElementException.class);
+
+		try {
+			Log.info("Waiting for element to disappear: " + elementKey + " with timeout: " + timeoutSeconds + "s");
+			return fluentWait.until(ExpectedConditions.invisibilityOfElementLocated(by));
+		} catch (TimeoutException e) {
+			Log.error("Element did not disappear within timeout: " + elementKey);
+			return false;
+		}
+	}
+
+	/**********************************************************************
+	 * Wait for text to be present in element with dynamic timeout
+	 * 
+	 * @param elementKey
+	 * @param expectedText
+	 * @param timeoutSeconds
+	 * @return
+	 *********************************************************************/
+	public boolean waitForTextInElement(String elementKey, String expectedText, int timeoutSeconds) {
+		By by = findElementByXpath(elementKey, true);
+		FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
+				.withTimeout(Duration.ofSeconds(timeoutSeconds))
+				.pollingEvery(Duration.ofMillis(500))
+				.ignoring(NoSuchElementException.class)
+				.ignoring(StaleElementReferenceException.class);
+
+		try {
+			Log.info("Waiting for text '" + expectedText + "' in element: " + elementKey + " with timeout: " + timeoutSeconds + "s");
+			return fluentWait.until(ExpectedConditions.textToBePresentInElementLocated(by, expectedText));
+		} catch (TimeoutException e) {
+			Log.error("Text not found within timeout in element: " + elementKey);
+			return false;
+		}
+	}
+
+	/**********************************************************************
+	 * Wait for page to load completely with dynamic timeout
+	 * 
+	 * @param timeoutSeconds
+	 * @return
+	 *********************************************************************/
+	public boolean waitForPageLoad(int timeoutSeconds) {
+		FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
+				.withTimeout(Duration.ofSeconds(timeoutSeconds))
+				.pollingEvery(Duration.ofMillis(500));
+
+		try {
+			Log.info("Waiting for page to load completely with timeout: " + timeoutSeconds + "s");
+			return fluentWait.until(new Function<WebDriver, Boolean>() {
+				public Boolean apply(WebDriver driver) {
+					JavascriptExecutor js = (JavascriptExecutor) driver;
+					return js.executeScript("return document.readyState").equals("complete");
+				}
+			});
+		} catch (TimeoutException e) {
+			Log.error("Page did not load completely within timeout: " + timeoutSeconds + "s");
+			return false;
+		}
+	}
+
+	/**********************************************************************
+	 * Wait for element to have specific attribute value
+	 * 
+	 * @param elementKey
+	 * @param attributeName
+	 * @param expectedValue
+	 * @param timeoutSeconds
+	 * @return
+	 *********************************************************************/
+	public boolean waitForElementAttribute(String elementKey, String attributeName, String expectedValue, int timeoutSeconds) {
+		By by = findElementByXpath(elementKey, true);
+		FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
+				.withTimeout(Duration.ofSeconds(timeoutSeconds))
+				.pollingEvery(Duration.ofMillis(500))
+				.ignoring(NoSuchElementException.class)
+				.ignoring(StaleElementReferenceException.class);
+
+		try {
+			Log.info("Waiting for attribute '" + attributeName + "' to be '" + expectedValue + "' in element: " + elementKey);
+			return fluentWait.until(ExpectedConditions.attributeToBe(by, attributeName, expectedValue));
+		} catch (TimeoutException e) {
+			Log.error("Attribute not found within timeout in element: " + elementKey);
+			return false;
+		}
+	}
+
+	/**********************************************************************
+	 * Wait for element to be selected (for checkboxes, radio buttons)
+	 * 
+	 * @param elementKey
+	 * @param timeoutSeconds
+	 * @return
+	 *********************************************************************/
+	public boolean waitForElementToBeSelected(String elementKey, int timeoutSeconds) {
+		By by = findElementByXpath(elementKey, true);
+		FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
+				.withTimeout(Duration.ofSeconds(timeoutSeconds))
+				.pollingEvery(Duration.ofMillis(500))
+				.ignoring(NoSuchElementException.class)
+				.ignoring(StaleElementReferenceException.class);
+
+		try {
+			Log.info("Waiting for element to be selected: " + elementKey + " with timeout: " + timeoutSeconds + "s");
+			return fluentWait.until(ExpectedConditions.elementToBeSelected(by));
+		} catch (TimeoutException e) {
+			Log.error("Element not selected within timeout: " + elementKey);
+			return false;
+		}
+	}
+
+	/**********************************************************************
+	 * Wait for number of elements to be present
+	 * 
+	 * @param elementKey
+	 * @param expectedCount
+	 * @param timeoutSeconds
+	 * @return
+	 *********************************************************************/
+	public boolean waitForElementCount(String elementKey, int expectedCount, int timeoutSeconds) {
+		By by = findElementByXpath(elementKey, true);
+		FluentWait<WebDriver> fluentWait = new FluentWait<>(driver)
+				.withTimeout(Duration.ofSeconds(timeoutSeconds))
+				.pollingEvery(Duration.ofMillis(500))
+				.ignoring(NoSuchElementException.class);
+
+		try {
+			Log.info("Waiting for " + expectedCount + " elements: " + elementKey + " with timeout: " + timeoutSeconds + "s");
+			return fluentWait.until(ExpectedConditions.numberOfElementsToBe(by, expectedCount)) != null;
+		} catch (TimeoutException e) {
+			Log.error("Expected number of elements not found within timeout: " + elementKey);
+			return false;
+		}
+	}
+
+	/**********************************************************************
 	 * Select specified element from dropdown list
 	 * 
 	 * @param elementKey
@@ -252,8 +458,7 @@ public class BasePage extends Constants {
 	}
 	
 	public void selectWebElementFromList(String elementKey) {
-		List<WebElement> elementList = driver.findElements(findElementByXpath("//app-questionnaire-list/div/", true));
-		
+		driver.findElements(findElementByXpath("//app-questionnaire-list/div/", true));
 	}
 
 	public void clickElementByJS(String elementKey) {
@@ -267,7 +472,6 @@ public class BasePage extends Constants {
 	
 	public void scrollPageElementToView(String elementKey) {
 		WebElement element = driver.findElement(findElementByXpath(elementKey,true));
-		// Javascript executor
 	      ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView(true);", element);
 	}
 	

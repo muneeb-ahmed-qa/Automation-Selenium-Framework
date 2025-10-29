@@ -7,8 +7,7 @@
 
 	<suite-files>
 		<!-- If you have more test suites, Please add them bellow -->
-
-		<suite-file path="./SBXEUTestSuite.xml" />
+		<suite-file path="./RegistrationFlowTestSuite.xml" />
 	</suite-files>
 
 </suite>
