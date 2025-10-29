@@ -37,7 +37,7 @@ public class Constants {
 	public static String apiUserName = null;
 	public static String apiPassword = null;
 
-	public static String testDataSheetName = "TestSuite.xlsx";
+	public static String testDataSheetName = "RegistrationFlowTestData.xlsx";
 	public static String testSuiteSetupList = "TestSuite_Setup.xlsx";
 	public static Store store = null;
 

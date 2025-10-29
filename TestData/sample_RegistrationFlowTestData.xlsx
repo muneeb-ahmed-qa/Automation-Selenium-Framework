@@ -1,6 +1,6 @@
 # This is a placeholder for the Excel file
-# The actual SignUpFlowTestData.xlsx should contain:
-# - Test case data for sign-up flow
+# The actual RegistrationFlowTestData.xlsx should contain:
+# - Test case data for registration flow
 # - User information (names, emails, passwords)
 # - Organization details
 # - Billing information

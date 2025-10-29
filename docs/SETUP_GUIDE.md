@@ -68,12 +68,12 @@ You should see:
 1. Copy the sample test data files:
    ```bash
    cp TestData/sample_TestSuite_Setup.xlsx TestData/TestSuite_Setup.xlsx
-   cp TestData/sample_SignUpFlowTestData.xlsx TestData/SignUpFlowTestData.xlsx
+   cp TestData/sample_RegistrationFlowTestData.xlsx TestData/RegistrationFlowTestData.xlsx
    ```
 
 2. Update the Excel files with your test data:
    - **TestSuite_Setup.xlsx**: Environment details, browser configurations
-   - **SignUpFlowTestData.xlsx**: Test case data, user information
+   - **RegistrationFlowTestData.xlsx**: Test case data, user information
 
 ### 2. Gmail Configuration
 

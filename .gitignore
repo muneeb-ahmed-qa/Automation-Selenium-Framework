@@ -68,8 +68,10 @@ TestData/*.xlsx
 TestData/~$*.xlsx
 
 # Specific test data files (for reference)
-# TestData/SignUpFlowTestData.xlsx
-# TestData/TestSuite_Setup.xlsx
+# TestData/RegistrationFlowTestData.xlsx  - Main test data file
+# TestData/TestSuite_Setup.xlsx          - Environment setup file
+# TestData/sample_RegistrationFlowTestData.xlsx - Sample template
+# TestData/sample_TestSuite_Setup.xlsx   - Sample template
 
 # Configuration files with sensitive data
 config/*.properties

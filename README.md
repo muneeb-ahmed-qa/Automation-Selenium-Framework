@@ -69,7 +69,7 @@ src/bdd-tests/       # BDD Test Structure
 
 3. **Configure test data**
    - Update `TestData/TestSuite_Setup.xlsx` with your environment details
-   - Update `TestData/SignUpFlowTestData.xlsx` with test data
+   - Update `TestData/RegistrationFlowTestData.xlsx` with test data
 
 4. **Set up Gmail credentials**
    - Update Gmail credentials in the test suite setup file
