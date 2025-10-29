@@ -142,18 +142,33 @@ Automation-Selenium/
 ├── src/main/java/testproject/
 │   ├── pages/              # Page Object classes
 │   │   ├── BasePage.java   # Base page with common methods
-│   │   └── SignUpPage.java # Sign-up page specific methods
+│   │   ├── RegistrationPage.java # Registration page (generic)
+│   │   └── SignUpPage.java # Sign-up page (original)
 │   ├── tests/              # Test classes
 │   │   ├── BaseDriverTest.java    # Base test setup
-│   │   └── TestSignUpFlow.java    # Sign-up flow tests
+│   │   ├── TestRegistrationFlow.java # Registration flow tests (generic)
+│   │   └── TestSignUpFlow.java    # Sign-up flow tests (original)
 │   └── utility/            # Utility classes
 │       ├── Constants.java         # Test constants
 │       ├── ExcelUtil.java         # Excel data handling
-│       ├── GmailAccountHandler.java # Email operations
+│       ├── EmailAccountHandler.java # Email operations (generic)
 │       ├── ExtentManager.java     # Report management
 │       └── CommonUtil.java        # Common utilities
+├── src/bdd-tests/          # BDD Test Structure
+│   ├── java/testproject/bdd/
+│   │   ├── BDDTestRunner.java     # Main BDD test runner
+│   │   ├── BDDSmokeTestRunner.java # Smoke test runner
+│   │   └── stepdefinitions/
+│   │       └── RegistrationStepDefinitions.java # Gherkin step implementations
+│   └── resources/features/
+│       └── registration_flow.feature # Gherkin feature files
 ├── TestData/               # Test data files
 ├── config/                 # Configuration files
+├── docs/                   # Documentation
+│   ├── BDD_GUIDE.md        # BDD implementation guide
+│   ├── ARCHITECTURE.md     # Framework architecture
+│   ├── DYNAMIC_WAITS.md    # Dynamic waits documentation
+│   └── SETUP_GUIDE.md      # Setup instructions
 ├── reports/                # Test reports
 ├── logs/                   # Test logs
 └── pom.xml                 # Maven configuration
@@ -188,10 +203,14 @@ Automation-Selenium/
 - Performance optimization with intelligent waiting
 
 ### **6. BDD (Behavior-Driven Development)**
-- Cucumber with Gherkin syntax
-- Business-readable test scenarios
-- Comprehensive step definitions
-- Multiple test runners for different scenarios
+- **Cucumber with Gherkin syntax** - Natural language test scenarios
+- **Business-readable tests** - Stakeholder-friendly documentation
+- **Comprehensive step definitions** - 40+ reusable step implementations
+- **Multiple test runners** - BDDTestRunner, BDDSmokeTestRunner
+- **Tag-based execution** - @smoke, @positive, @negative, @integration
+- **Data-driven BDD** - Excel integration with Gherkin scenarios
+- **Parallel BDD execution** - Multi-threaded scenario execution
+- **Enhanced reporting** - Cucumber + ExtentReports integration
 
 ### **7. API Testing Integration**
 - REST Assured for API validation

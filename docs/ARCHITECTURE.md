@@ -27,14 +27,16 @@ This Selenium automation framework follows industry best practices and implement
 src/main/java/testproject/
 ├── pages/                    # Page Object Model
 │   ├── BasePage.java        # Base page with common methods
-│   └── SignUpPage.java      # Sign-up page specific methods
+│   ├── RegistrationPage.java # Registration page (generic)
+│   └── SignUpPage.java      # Sign-up page (original)
 ├── tests/                   # Test Classes
 │   ├── BaseDriverTest.java  # Base test setup and configuration
-│   └── TestSignUpFlow.java  # Sign-up flow test implementation
+│   ├── TestRegistrationFlow.java # Registration flow tests (generic)
+│   └── TestSignUpFlow.java  # Sign-up flow tests (original)
 └── utility/                 # Utility Classes
     ├── Constants.java       # Framework constants and configuration
     ├── ExcelUtil.java       # Excel data handling utilities
-    ├── GmailAccountHandler.java # Email integration
+    ├── EmailAccountHandler.java # Email integration (generic)
     ├── ExtentManager.java   # Report management
     ├── ExtentTestManager.java # Test reporting utilities
     ├── ExtentReportListener.java # TestNG listener for reporting
@@ -42,6 +44,15 @@ src/main/java/testproject/
     ├── EncryptionUtil.java  # Security and encryption utilities
     ├── DevToolsListener.java # Chrome DevTools integration
     └── Log.java             # Logging utilities
+
+src/bdd-tests/               # BDD Test Structure
+├── java/testproject/bdd/
+│   ├── BDDTestRunner.java   # Main BDD test runner
+│   ├── BDDSmokeTestRunner.java # Smoke test runner
+│   └── stepdefinitions/
+│       └── RegistrationStepDefinitions.java # Gherkin step implementations
+└── resources/features/
+    └── registration_flow.feature # Gherkin feature files
 ```
 
 ## 🔧 Core Components
@@ -65,6 +76,13 @@ src/main/java/testproject/
 - **Chrome**: Primary browser with DevTools integration
 - **Firefox**: Cross-browser compatibility
 - **Headless**: CI/CD execution support
+
+### 5. BDD Framework
+- **Cucumber**: Behavior-driven development framework
+- **Gherkin**: Natural language test scenarios
+- **Step Definitions**: Java implementation of Gherkin steps
+- **Test Runners**: Multiple execution strategies
+- **Tag-based Execution**: Flexible test categorization
 
 ## 🚀 Key Features
 
@@ -96,6 +114,7 @@ src/main/java/testproject/
 
 ## 🔄 Test Execution Flow
 
+### Traditional TestNG Flow
 ```mermaid
 graph TD
     A[Test Suite Start] --> B[Environment Setup]
@@ -106,6 +125,19 @@ graph TD
     F --> G[Email Distribution]
     G --> H[Cleanup]
     H --> I[Test Suite End]
+```
+
+### BDD Execution Flow
+```mermaid
+graph TD
+    A[BDD Test Start] --> B[Feature File Parsing]
+    B --> C[Step Definition Mapping]
+    C --> D[Scenario Execution]
+    D --> E[Step Implementation]
+    E --> F[Assertion Validation]
+    F --> G[Report Generation]
+    G --> H[Test Completion]
+    H --> I[BDD Test End]
 ```
 
 ## 🛠️ Configuration Management
@@ -164,6 +196,43 @@ graph TD
 - **Resource Pooling**: Reusable resource management
 - **Memory Monitoring**: Performance tracking
 
+## 🎭 BDD Architecture Details
+
+### BDD Framework Components
+
+#### 1. Feature Files
+- **Gherkin Syntax**: Natural language test scenarios
+- **Business Readability**: Stakeholder-friendly documentation
+- **Tag Organization**: @smoke, @positive, @negative, @integration
+- **Data Tables**: Structured test data input
+- **Scenario Outlines**: Parameterized test execution
+
+#### 2. Step Definitions
+- **Given Steps**: Initial state and preconditions
+- **When Steps**: User actions and interactions
+- **Then Steps**: Expected outcomes and verifications
+- **And Steps**: Additional actions and validations
+- **Reusable Methods**: Generic step implementations
+
+#### 3. Test Runners
+- **BDDTestRunner**: Complete BDD test execution
+- **BDDSmokeTestRunner**: Critical functionality testing
+- **Tag-based Execution**: Flexible test categorization
+- **Parallel Execution**: Multi-threaded scenario execution
+
+#### 4. Integration Points
+- **TestNG Integration**: Seamless BDD and TestNG execution
+- **ExtentReports**: Enhanced BDD reporting
+- **Page Object Model**: Reusable page interactions
+- **Data Management**: Excel integration with BDD
+
+### BDD Benefits
+- **Business Collaboration**: Stakeholder involvement in test design
+- **Living Documentation**: Executable specifications
+- **Test Coverage**: Comprehensive scenario coverage
+- **Maintainability**: Easy to update and modify
+- **Quality Assurance**: Early defect detection
+
 ## 🔧 Maintenance and Extensibility
 
 ### Code Organization
@@ -175,6 +244,7 @@ graph TD
 - **Custom Listeners**: TestNG listener implementation
 - **Custom Utilities**: Reusable utility methods
 - **Custom Reports**: Extensible reporting system
+- **Custom Step Definitions**: BDD step extensions
 
 ## 📈 Scalability Considerations
 

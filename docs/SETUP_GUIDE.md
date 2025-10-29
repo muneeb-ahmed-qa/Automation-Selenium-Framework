@@ -41,6 +41,17 @@ Ensure you have Maven 3.6 or higher installed.
 mvn clean install
 ```
 
+### 5. Verify BDD Dependencies
+The framework includes Cucumber BDD dependencies. Verify they are installed:
+```bash
+mvn dependency:tree | grep cucumber
+```
+You should see:
+- cucumber-java
+- cucumber-testng
+- cucumber-picocontainer
+- cucumber-reporting
+
 ## ⚙️ Configuration
 
 ### 1. Environment Setup
@@ -207,6 +218,83 @@ Create environment-specific configurations:
 1. Create environment-specific property files
 2. Update `Constants.java` to load environment-specific settings
 3. Use Maven profiles for different environments
+
+## 🎭 BDD Test Execution
+
+### Running BDD Tests
+
+#### 1. Run All BDD Tests
+```bash
+mvn test -Dtest=BDDTestRunner
+```
+
+#### 2. Run Smoke Tests Only
+```bash
+mvn test -Dtest=BDDSmokeTestRunner
+```
+
+#### 3. Run by Tags
+```bash
+# Run only positive scenarios
+mvn test -Dcucumber.filter.tags="@positive"
+
+# Run only smoke tests
+mvn test -Dcucumber.filter.tags="@smoke"
+
+# Run negative scenarios
+mvn test -Dcucumber.filter.tags="@negative"
+
+# Run integration tests
+mvn test -Dcucumber.filter.tags="@integration"
+```
+
+#### 4. Run Specific Feature
+```bash
+mvn test -Dcucumber.options="--features src/bdd-tests/resources/features/registration_flow.feature"
+```
+
+#### 5. Generate BDD Reports
+```bash
+mvn test -Dtest=BDDTestRunner
+# Reports will be generated in target/cucumber-reports/
+```
+
+### BDD Configuration
+
+#### 1. Feature File Location
+- **Path**: `src/bdd-tests/resources/features/`
+- **Format**: `.feature` files with Gherkin syntax
+- **Organization**: Grouped by functionality
+
+#### 2. Step Definitions
+- **Path**: `src/bdd-tests/java/testproject/bdd/stepdefinitions/`
+- **Naming**: `*StepDefinitions.java`
+- **Organization**: One class per feature or functionality
+
+#### 3. Test Runners
+- **BDDTestRunner**: Complete BDD execution
+- **BDDSmokeTestRunner**: Critical functionality only
+- **Configuration**: Located in `src/bdd-tests/java/testproject/bdd/`
+
+### BDD Best Practices
+
+#### 1. Feature File Design
+- Use descriptive scenario names
+- Keep scenarios focused and atomic
+- Use proper Given-When-Then structure
+- Include appropriate tags
+
+#### 2. Step Definition Implementation
+- Keep steps reusable and generic
+- Avoid hardcoded values
+- Use proper error handling
+- Implement data table processing
+
+#### 3. Test Data Management
+- Use external data sources when possible
+- Implement proper test data cleanup
+- Avoid data dependencies between tests
+- Use data tables for structured input
 
 ## 📚 Additional Resources
 
