@@ -20,7 +20,7 @@ import testproject.utility.Log;
  * - Parallel execution support
  * - Tag-based test filtering
  * 
- * @author Your Name
+ * @author Muneeb Ahmed - https://www.linkedin.com/in/muneeb-ahmed-0123
  * @version 1.0
  * @since 2024
  */

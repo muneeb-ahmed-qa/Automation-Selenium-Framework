@@ -1,13 +1,37 @@
 name: Selenium Test Automation CI/CD
 
+# This workflow runs:
+# 1. On pushes to main branch (ignoring documentation changes)
+# 2. On pull requests to main branch
+# 3. Daily at 2 AM UTC (scheduled)
+# 4. Manually with test type selection
+# 
+# To run manually: Go to Actions tab → Select this workflow → Run workflow
+
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+      - '*.md'
   pull_request:
     branches: [ main ]
   schedule:
     # Run tests daily at 2 AM UTC
     - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      test_type:
+        description: 'Type of tests to run'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+        - all
+        - smoke
+        - bdd
+        - traditional
 
 jobs:
   test:
@@ -49,8 +73,32 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y firefox
         
+    - name: Determine test type
+      id: test-type
+      run: |
+        if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          echo "type=${{ github.event.inputs.test_type }}" >> $GITHUB_OUTPUT
+        else
+          echo "type=all" >> $GITHUB_OUTPUT
+        fi
+        
     - name: Run tests with Maven
-      run: mvn clean test -Dbrowser=${{ matrix.browser }} -Dtest.parallel=true
+      run: |
+        echo "Running ${{ steps.test-type.outputs.type }} tests with Java ${{ matrix.java-version }} and ${{ matrix.browser }}"
+        case "${{ steps.test-type.outputs.type }}" in
+          "smoke")
+            mvn clean test -Dtest=BDDSmokeTestRunner -Dbrowser=${{ matrix.browser }}
+            ;;
+          "bdd")
+            mvn clean test -Dtest=BDDTestRunner -Dbrowser=${{ matrix.browser }}
+            ;;
+          "traditional")
+            mvn clean test -DsuiteXmlFile=RegistrationFlowTestSuite.xml -Dbrowser=${{ matrix.browser }}
+            ;;
+          "all")
+            mvn clean test -Dbrowser=${{ matrix.browser }} -Dtest.parallel=true
+            ;;
+        esac
       env:
         APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
         EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}

@@ -168,7 +168,8 @@ Automation-Selenium/
 │   ├── BDD_GUIDE.md        # BDD implementation guide
 │   ├── ARCHITECTURE.md     # Framework architecture
 │   ├── DYNAMIC_WAITS.md    # Dynamic waits documentation
-│   └── SETUP_GUIDE.md      # Setup instructions
+│   ├── SETUP_GUIDE.md      # Setup instructions
+│   └── CI_CD_GUIDE.md      # CI/CD workflow guide
 ├── reports/                # Test reports
 ├── logs/                   # Test logs
 └── pom.xml                 # Maven configuration
@@ -220,10 +221,19 @@ Automation-Selenium/
 ## 🚀 CI/CD Integration
 
 The project includes GitHub Actions workflow for:
-- Automated test execution
-- Cross-browser testing
-- Report generation
-- Email notifications
+- **Selective test execution** - Runs only on important changes
+- **Cross-browser testing** - Chrome and Firefox support
+- **Multiple test types** - Traditional, BDD, and Smoke tests
+- **Manual triggers** - Run specific test suites on demand
+- **Report generation** - Automated test reports and artifacts
+- **Security scanning** - OWASP dependency checks
+- **Code quality** - SpotBugs, Checkstyle, and coverage reports
+
+### CI/CD Triggers:
+- **Push to main** - Ignores documentation-only changes
+- **Pull requests** - Full test suite validation
+- **Scheduled runs** - Daily at 2 AM UTC
+- **Manual execution** - Choose test type (all, smoke, bdd, traditional)
 
 ## 📈 Best Practices Implemented
 

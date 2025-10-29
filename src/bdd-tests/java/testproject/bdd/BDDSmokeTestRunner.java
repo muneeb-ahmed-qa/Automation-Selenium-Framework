@@ -13,7 +13,7 @@ import testproject.utility.Log;
  * functionality works correctly. These tests should run quickly and
  * provide immediate feedback on critical issues.
  * 
- * @author Your Name
+ * @author Muneeb Ahmed - https://www.linkedin.com/in/muneeb-ahmed-0123
  * @version 1.0
  * @since 2024
  */
