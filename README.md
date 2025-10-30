@@ -259,14 +259,13 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## 👨‍💻 Author
 
 **Muneeb Ahmed - https://www.linkedin.com/in/muneeb-ahmed-0123**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/in/yourprofile)
+- GitHub: https://github.com/muneeb-ahmed-qa
+- LinkedIn: https://www.linkedin.com/in/muneeb-ahmed-0123
 
 ## 📞 Contact
 
 For questions or collaboration opportunities, please reach out via:
-- Email: your.email@example.com
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/in/yourprofile)
+- LinkedIn: https://www.linkedin.com/in/muneeb-ahmed-0123
 
 ---
 
